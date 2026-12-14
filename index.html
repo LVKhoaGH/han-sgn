@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAN ➔ SGN | Kế Hoạch Nam Tiến — Lê Việt Khoa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: {
+              bg: '#F8F7F4',
+              card: '#FFFFFF',
+              border: '#E2E0D8',
+              subtle: '#F1EFEA',
+            },
+            ink: {
+              primary: '#181A1B',
+              secondary: '#5C6166',
+              muted: '#8A9096',
+            },
+            route: {
+              blue: '#0F4C81',
+              blueDark: '#4DA3FF',
+              rail: '#D95D39',
+              railDark: '#F27A54',
+              done: '#1E7E5A',
+              doneDark: '#34D399',
+            },
+            night: {
+              bg: '#14171A',
+              card: '#1C2024',
+              border: '#2C3238',
+              subtle: '#23282D',
+              text: '#ECEEF0',
+              sub: '#9BA3AB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & boarding pass perforation effect */
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .ticket-divider {
+      position: relative;
+      border-top: 1.5px dashed #D5D2C8;
+    }
+    .dark .ticket-divider {
+      border-top: 1.5px dashed #343B42;
+    }
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      top: -10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #F8F7F4;
+      border: 1px solid #E2E0D8;
+    }
+    .dark .ticket-notch-left, .dark .ticket-notch-right {
+      background-color: #14171A;
+      border-color: #2C3238;
+    }
+    .ticket-notch-left { left: -27px; }
+    .ticket-notch-right { right: -27px; }
+
+    /* Custom checkbox animation */
+    .task-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #B8B5AC;
+      background-color: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .dark .task-checkbox {
+      border-color: #4A535C;
+    }
+    .task-checkbox:hover {
+      border-color: #0F4C81;
+    }
+    .dark .task-checkbox:hover {
+      border-color: #4DA3FF;
+    }
+    .task-checkbox:checked {
+      background-color: #1E7E5A;
+      border-color: #1E7E5A;
+    }
+    .dark .task-checkbox:checked {
+      background-color: #10B981;
+      border-color: #10B981;
+    }
+    .task-checkbox:checked::after {
+      content: '';
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-paper-bg text-ink-primary dark:bg-night-bg dark:text-night-text transition-colors duration-200 min-h-screen pb-16">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-ink-primary dark:bg-night-card text-white dark:text-night-text border border-transparent dark:border-night-border px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+      <span id="toast-icon" class="text-emerald-400">✓</span>
+      <span id="toast-msg">Đã lưu thay đổi</span>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="border-b border-paper-border dark:border-night-border bg-paper-card/90 dark:bg-night-card/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-route-blue dark:bg-route-blueDark/20 text-white dark:text-route-blueDark font-mono-num font-bold text-xs tracking-tighter">
+          IDC
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-sm sm:text-base tracking-tight">NAM TIẾN TRACKER</span>
+            <span class="hidden sm:inline-block font-mono-num text-[11px] px-2 py-0.5 rounded bg-paper-subtle dark:bg-night-subtle text-ink-secondary dark:text-night-sub border border-paper-border dark:border-night-border">
+              HAN ➔ SGN
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Copy Report for Gia Linh -->
+        <button onclick="copyLinhSummary()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-route-rail/10 text-route-rail dark:bg-route-railDark/15 dark:text-route-railDark hover:bg-route-rail/20 transition-colors cursor-pointer" title="Tạo báo cáo ngắn gọn gửi Gia Linh">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          <span>Gửi Linh</span>
+        </button>
+
+        <!-- Export JSON -->
+        <button onclick="exportData()" class="p-2 rounded-lg text-ink-secondary dark:text-night-sub hover:bg-paper-subtle dark:hover:bg-night-subtle border border-paper-border dark:border-night-border transition-colors cursor-pointer" title="Xuất file sao lưu (.json)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </button>
+
+        <!-- Import JSON -->
+        <label class="p-2 rounded-lg text-ink-secondary dark:text-night-sub hover:bg-paper-subtle dark:hover:bg-night-subtle border border-paper-border dark:border-night-border transition-colors cursor-pointer" title="Nhập file sao lưu (.json)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)" />
+        </label>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-lg text-ink-secondary dark:text-night-sub hover:bg-paper-subtle dark:hover:bg-night-subtle border border-paper-border dark:border-night-border transition-colors cursor-pointer" title="Đổi giao diện Sáng / Tối">
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- BOARDING PASS ROUTE HERO -->
+    <section class="bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border rounded-2xl p-5 sm:p-6 shadow-xs overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <!-- Route Origin -> Destination -->
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="font-mono-num text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-route-blue/10 text-route-blue dark:bg-route-blueDark/15 dark:text-route-blueDark">
+              ĐIỀU CHUYỂN NỘI BỘ • VIETTEL IDC
+            </span>
+            <span class="font-mono-num text-[11px] text-ink-secondary dark:text-night-sub">
+              NHÂN SỰ: LÊ VIỆT KHOA
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
+            <div>
+              <div class="font-mono-num text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary dark:text-night-text">HAN</div>
+              <div class="text-sm font-semibold text-ink-primary dark:text-night-text mt-0.5">TTDL Pháp Vân</div>
+              <div class="text-xs text-ink-secondary dark:text-night-sub">Trưởng site: Anh Đỗ Việt Cường</div>
+            </div>
+
+            <div class="flex sm:flex-col items-center justify-center gap-1.5 py-1">
+              <div class="flex items-center gap-2 text-route-rail dark:text-route-railDark font-mono-num text-xs font-semibold">
+                <span class="h-[1.5px] w-8 sm:w-12 bg-paper-border dark:bg-night-border"></span>
+                <span>✈ / 🚂</span>
+                <span class="h-[1.5px] w-8 sm:w-12 bg-paper-border dark:bg-night-border"></span>
+              </div>
+              <span class="font-mono-num text-[11px] text-ink-secondary dark:text-night-sub">Mục tiêu: 01–05/03/2027</span>
+            </div>
+
+            <div class="sm:text-right">
+              <div class="font-mono-num text-2xl sm:text-3xl font-bold tracking-tight text-route-blue dark:text-route-blueDark">SGN</div>
+              <div class="text-sm font-semibold text-ink-primary dark:text-night-text mt-0.5">TTDL Hoàng Hoa Thám</div>
+              <div class="text-xs text-ink-secondary dark:text-night-sub">Trưởng site: Anh Triệu Văn Tú (Đã giữ chỗ)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown & Overall Progress -->
+        <div class="lg:w-80 bg-paper-subtle dark:bg-night-subtle rounded-xl p-4 border border-paper-border dark:border-night-border flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-ink-secondary dark:text-night-sub">Đếm ngược mốc 01/03/2027</span>
+            <span id="countdown-badge" class="font-mono-num text-xs font-bold px-2 py-0.5 rounded bg-route-rail/15 text-route-rail dark:bg-route-railDark/20 dark:text-route-railDark">
+              -- ngày
+            </span>
+          </div>
+
+          <div>
+            <div class="flex items-baseline justify-between mb-1.5">
+              <span class="text-xs font-semibold text-ink-primary dark:text-night-text">Tiến độ toàn kế hoạch</span>
+              <span id="overall-progress-text" class="font-mono-num text-sm font-bold text-route-done dark:text-route-doneDark">0% (0/0)</span>
+            </div>
+            <div class="w-full h-2.5 bg-paper-card dark:bg-night-bg rounded-full overflow-hidden border border-paper-border dark:border-night-border">
+              <div id="overall-progress-bar" class="h-full bg-route-done dark:bg-route-doneDark transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-ink-secondary dark:text-night-sub pt-0.5">
+            <span>Tết Đinh Mão: <strong class="font-mono-num text-ink-primary dark:text-night-text">06/02/2027</strong></span>
+            <span>Mục tiêu gần: <strong class="text-route-rail dark:text-route-railDark">Gia Linh (Q8)</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket Perforation & Quick Milestones Strip -->
+      <div class="ticket-divider mt-5 pt-4">
+        <div class="ticket-notch-left hidden sm:block"></div>
+        <div class="ticket-notch-right hidden sm:block"></div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-2.5 rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border/70 dark:border-night-border">
+            <div class="text-ink-secondary dark:text-night-sub text-[11px]">Đặt toa chở Vision</div>
+            <div class="font-mono-num font-semibold mt-0.5 text-ink-primary dark:text-night-text">12 – 15/02/2027</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border/70 dark:border-night-border">
+            <div class="text-ink-secondary dark:text-night-sub text-[11px]">Gửi xe tàu hỏa (Ga SG)</div>
+            <div class="font-mono-num font-semibold mt-0.5 text-ink-primary dark:text-night-text">Trước bay 3–4 ngày</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border/70 dark:border-night-border">
+            <div class="text-ink-secondary dark:text-night-sub text-[11px]">Bay vào & KS Q5 (150k)</div>
+            <div class="font-mono-num font-semibold mt-0.5 text-ink-primary dark:text-night-text">~25 – 27/02/2027</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border/70 dark:border-night-border">
+            <div class="text-ink-secondary dark:text-night-sub text-[11px]">Nhận việc TTDL HHT</div>
+            <div class="font-mono-num font-semibold mt-0.5 text-route-blue dark:text-route-blueDark">01 – 05/03/2027</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN 2-COLUMN WORKSPACE -->
+    <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6 items-start">
+
+      <!-- LEFT COLUMN: FINANCE LEDGER (22M CERTAIN FUND) -->
+      <aside class="space-y-5 lg:sticky lg:top-20">
+        <div class="bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border rounded-2xl p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono-num text-[11px] font-bold uppercase tracking-wider text-route-blue dark:text-route-blueDark">QUỸ NAM TIẾN CHẮC CHẮN</span>
+            <span class="font-mono-num text-xs text-ink-secondary dark:text-night-sub">0đ Thưởng Tết</span>
+          </div>
+          <div class="flex items-baseline justify-between mt-1">
+            <div id="saved-amount" class="font-mono-num text-2xl font-bold text-ink-primary dark:text-night-text">10.000.000đ</div>
+            <div class="font-mono-num text-xs text-ink-secondary dark:text-night-sub">/ 22.000.000đ</div>
+          </div>
+
+          <!-- Savings Progress Bar -->
+          <div class="w-full h-2 bg-paper-subtle dark:bg-night-subtle rounded-full overflow-hidden mt-2.5 mb-4">
+            <div id="finance-bar" class="h-full bg-route-blue dark:bg-route-blueDark transition-all duration-300 rounded-full" style="width: 45.45%"></div>
+          </div>
+
+          <!-- Interactive Savings Milestones -->
+          <div class="space-y-2 mb-5">
+            <div class="text-xs font-semibold text-ink-secondary dark:text-night-sub mb-1.5">Tick các đợt đã chốt tiền vào quỹ:</div>
+            <div id="savings-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Allocation Breakdown -->
+          <div class="border-t border-paper-border dark:border-night-border pt-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-ink-primary dark:text-night-text">Dự toán chi tiêu hạ cánh</span>
+              <span class="font-mono-num text-[11px] font-semibold text-route-done dark:text-route-doneDark">Khớp 22.0tr</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex items-start justify-between gap-2 py-1 border-b border-paper-border/50 dark:border-night-border/50">
+                <div>
+                  <div class="font-medium text-ink-primary dark:text-night-text">1. Vé máy bay + 20kg ký gửi</div>
+                  <div class="text-[11px] text-ink-secondary dark:text-night-sub">Bay đêm/giá rẻ nhất (1 vali + 1 cặp)</div>
+                </div>
+                <span class="font-mono-num font-semibold shrink-0">2.500.000đ</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 py-1 border-b border-paper-border/50 dark:border-night-border/50">
+                <div>
+                  <div class="font-medium text-ink-primary dark:text-night-text">2. Gửi xe Vision tận Ga Sài Gòn</div>
+                  <div class="text-[11px] text-ink-secondary dark:text-night-sub">Tàu hỏa + bọc xe + trung chuyển Q3</div>
+                </div>
+                <span class="font-mono-num font-semibold shrink-0">2.100.000đ</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 py-1 border-b border-paper-border/50 dark:border-night-border/50">
+                <div>
+                  <div class="font-medium text-ink-primary dark:text-night-text">3. Khách sạn Trần Hưng Đạo (Q5)</div>
+                  <div class="text-[11px] text-ink-secondary dark:text-night-sub">Tối đa 7 đêm × 150k (chốt Dorm sớm sẽ dư)</div>
+                </div>
+                <span class="font-mono-num font-semibold shrink-0">1.050.000đ</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 py-1 border-b border-paper-border/50 dark:border-night-border/50">
+                <div>
+                  <div class="font-medium text-ink-primary dark:text-night-text">4. Dorm tháng đầu + Tiền cọc</div>
+                  <div class="text-[11px] text-ink-secondary dark:text-night-sub">2,5tr tiền nhà + 2,5tr cọc (trục HHT–Q8)</div>
+                </div>
+                <span class="font-mono-num font-semibold shrink-0">5.000.000đ</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 py-1 border-b border-paper-border/50 dark:border-night-border/50">
+                <div>
+                  <div class="font-medium text-ink-primary dark:text-night-text">5. Sinh hoạt phí tháng đầu SG</div>
+                  <div class="text-[11px] text-ink-secondary dark:text-night-sub">~200k/ngày × 30 ngày (ăn ngoài, xăng xe)</div>
+                </div>
+                <span class="font-mono-num font-semibold shrink-0">6.000.000đ</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 py-1">
+                <div>
+                  <div class="font-medium text-route-blue dark:text-route-blueDark">6. Quỹ dự phòng khẩn cấp</div>
+                  <div class="text-[11px] text-ink-secondary dark:text-night-sub">Đệm an toàn tới kỳ lương 05/04/2027</div>
+                </div>
+                <span class="font-mono-num font-bold text-route-blue dark:text-route-blueDark shrink-0">5.350.000đ</span>
+              </div>
+            </div>
+
+            <div class="mt-3 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-ink-primary dark:text-night-text leading-relaxed">
+              <strong class="text-amber-700 dark:text-amber-400">Quỹ Bonus Thưởng Tết:</strong> Coi như 0đ khi di chuyển. Nếu có thưởng sẽ tách riêng làm quỹ săn sale đồ gia dụng (bếp từ, nồi cơm, tủ lạnh mini) gửi nhờ trọ Linh.
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: 5-PILLAR CHECKLIST WORKSPACE -->
+      <section class="space-y-4">
+
+        <!-- Category Tabs + Filter Controls -->
+        <div class="bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border rounded-2xl p-4 shadow-xs space-y-3">
+          <!-- 5 Pillars Filter Pills -->
+          <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Search & Status Filter + Quick Add Toggle -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1 border-t border-paper-border/60 dark:border-night-border/60">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="search-input" type="text" placeholder="Tìm đầu việc (VD: Vision, HR, Dorm, ENCOR, Linh...)" oninput="renderTasks()" class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border dark:border-night-border focus:outline-none focus:border-route-blue dark:focus:border-route-blueDark" />
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <select id="status-filter" onchange="renderTasks()" class="px-2.5 py-1.5 text-xs sm:text-sm rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border dark:border-night-border focus:outline-none cursor-pointer">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="pending">Chưa xong</option>
+                <option value="done">Đã hoàn thành</option>
+              </select>
+
+              <button onclick="toggleAddModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-route-blue dark:bg-route-blueDark text-white dark:text-night-bg hover:opacity-90 transition-opacity cursor-pointer shrink-0">
+                <span>+ Thêm việc</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Add New Task Form (Hidden by default) -->
+          <div id="add-task-panel" class="hidden pt-3 border-t border-paper-border dark:border-night-border space-y-2.5">
+            <div class="text-xs font-bold text-ink-primary dark:text-night-text">Thêm đầu việc mới vào kế hoạch</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="new-task-cat" class="px-2.5 py-1.5 text-xs rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border dark:border-night-border">
+                <option value="timeline">1. Timeline</option>
+                <option value="giayto">2. Giấy Tờ</option>
+                <option value="taichinh">3. Tài Chính</option>
+                <option value="dichuyen">4. Di Chuyển</option>
+                <option value="tuonglai">5. Tương Lai</option>
+              </select>
+              <input id="new-task-stage" type="text" placeholder="Nhãn mốc/nhóm (VD: Trước Tết)" class="px-2.5 py-1.5 text-xs rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border dark:border-night-border" />
+              <input id="new-task-note" type="text" placeholder="Ghi chú thêm (không bắt buộc)" class="px-2.5 py-1.5 text-xs rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border dark:border-night-border" />
+            </div>
+            <div class="flex gap-2">
+              <input id="new-task-title" type="text" placeholder="Nhập nội dung đầu việc cần làm..." class="flex-1 px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-paper-bg dark:bg-night-bg border border-paper-border dark:border-night-border focus:outline-none focus:border-route-blue" onkeydown="if(event.key==='Enter') addNewTask()" />
+              <button onclick="addNewTask()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-route-done dark:bg-route-doneDark text-white dark:text-night-bg cursor-pointer">Lưu</button>
+              <button onclick="toggleAddModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-subtle dark:bg-night-subtle text-ink-secondary dark:text-night-sub cursor-pointer">Hủy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist Sections Container -->
+        <div id="checklist-container" class="space-y-4">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Footer Reset Utility -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 text-[11px] text-ink-muted dark:text-night-sub">
+          <span>Dữ liệu được tự động lưu trên trình duyệt thiết bị này (Offline-ready).</span>
+          <button onclick="confirmReset()" class="text-ink-secondary dark:text-night-sub hover:text-red-600 dark:hover:text-red-400 underline cursor-pointer">
+            Khôi phục dữ liệu gốc mặc định
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm/alert) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 class="font-bold text-base text-ink-primary dark:text-night-text">Khôi phục kế hoạch gốc?</h3>
+      <p class="text-xs text-ink-secondary dark:text-night-sub leading-relaxed">
+        Thao tác này sẽ đưa toàn bộ trạng thái tick hoàn thành, quỹ tiết kiệm và các ghi chú bạn đã thêm về trạng thái mặc định ban đầu. Bạn nên xuất file JSON sao lưu trước nếu cần.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-paper-subtle dark:bg-night-subtle text-ink-primary dark:text-night-text cursor-pointer">Hủy</button>
+        <button onclick="executeReset()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white hover:bg-red-700 cursor-pointer">Đồng ý khôi phục</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT DATA MODEL (FULL 5 PILLARS FROM APPROVED MASTER PLAN)
+    // =========================================================================
+    const STORAGE_KEY = 'khoa_nam_tien_plan_v1';
+
+    const CATEGORIES = [
+      { id: 'all', label: 'Tất cả', short: 'Tất cả' },
+      { id: 'timeline', label: '1. Timeline', short: '1. Timeline' },
+      { id: 'giayto', label: '2. Giấy Tờ', short: '2. Giấy Tờ' },
+      { id: 'taichinh', label: '3. Tài Chính', short: '3. Tài Chính' },
+      { id: 'dichuyen', label: '4. Di Chuyển', short: '4. Di Chuyển' },
+      { id: 'tuonglai', label: '5. Tương Lai', short: '5. Tương Lai' }
+    ];
+
+    const DEFAULT_SAVINGS = [
+      { id: 'sav_base', label: 'Quỹ gốc hiện có (Đã khóa an toàn)', date: 'Sẵn có', amount: 10000000, done: true },
+      { id: 'sav_jan', label: 'Trích lương kỳ 1 (Tháng 1)', date: '05/01/2027', amount: 4000000, done: false },
+      { id: 'sav_feb', label: 'Trích lương kỳ 2 (Tháng 2)', date: '05/02/2027', amount: 4000000, done: false },
+      { id: 'sav_mar', label: 'Trích lương kỳ 3 (Tháng 3)', date: '05/03/2027', amount: 4000000, done: false }
+    ];
+
+    const DEFAULT_TASKS = [
+      // ---------------- 1. TIMELINE ----------------
+      {
+        id: 'tl_1',
+        cat: 'timeline',
+        stage: 'GĐ 1: Trước Tết (15/12/2026 – 31/01/2027)',
+        title: 'Khóa quỹ gốc 10 triệu & trích cứng 4 triệu kỳ lương 05/01/2027 (đạt 14 triệu)',
+        note: 'Tuyệt đối tách riêng khỏi tiền sinh hoạt hàng ngày ngoài Hà Nội.',
+        done: false
+      },
+      {
+        id: 'tl_2',
+        cat: 'timeline',
+        stage: 'GĐ 1: Trước Tết (15/12/2026 – 31/01/2027)',
+        title: 'Hỏi HR (chị Phan Thảo Linh / Lê Thị Vân) mẫu tờ trình điều chuyển nội bộ & luồng duyệt',
+        note: 'Xác định rõ người duyệt cuối cùng và mốc nộp an toàn trước 01/03/2027.',
+        done: false
+      },
+      {
+        id: 'tl_3',
+        cat: 'timeline',
+        stage: 'GĐ 1: Trước Tết (15/12/2026 – 31/01/2027)',
+        title: 'Khởi động sớm hồ sơ sang tên thừa kế xe Honda Vision (liên hệ chị Hảo bên Nhật)',
+        note: 'Làm sớm nhất có thể để kịp ra Cà vẹt mới trước Tết.',
+        done: false
+      },
+      {
+        id: 'tl_4',
+        cat: 'timeline',
+        stage: 'GĐ 2: Dịp Tết & Sau Tết (01/02 – 22/02/2027)',
+        title: 'Trích cứng 4 triệu từ kỳ lương 05/02/2027 (nâng quỹ lên 18 triệu)',
+        note: 'Mùng 1 Tết Đinh Mão rơi vào 06/02/2027.',
+        done: false
+      },
+      {
+        id: 'tl_5',
+        cat: 'timeline',
+        stage: 'GĐ 2: Dịp Tết & Sau Tết (01/02 – 22/02/2027)',
+        title: 'Nộp tờ trình điều chuyển trên hệ thống; chốt lịch nhận việc 01–05/03/2027 với anh Cường & anh Tú',
+        note: 'Anh Đỗ Việt Cường (PV) đã gọi báo anh Triệu Văn Tú (HHT) giữ chỗ.',
+        done: false
+      },
+      {
+        id: 'tl_6',
+        cat: 'timeline',
+        stage: 'GĐ 2: Dịp Tết & Sau Tết (01/02 – 22/02/2027)',
+        title: 'Đặt chỗ toa chở xe máy với nhà ga ngay tuần đầu sau Tết (12–15/02/2027)',
+        note: 'Chốt sớm sau Tết để tránh kín toa tàu hàng cao điểm.',
+        done: false
+      },
+      {
+        id: 'tl_7',
+        cat: 'timeline',
+        stage: 'GĐ 2: Dịp Tết & Sau Tết (01/02 – 22/02/2027)',
+        title: 'Khởi động khóa học CCNP ENCOR (lộ trình 10 tháng) & săn vé máy bay HN ➔ SGN',
+        note: 'Săn vé bay khoảng 25–27/02/2027 (ưu tiên chuyến đêm/giá rẻ nhất kèm 20kg ký gửi).',
+        done: false
+      },
+      {
+        id: 'tl_8',
+        cat: 'timeline',
+        stage: 'GĐ 3: Hạ cánh & Nhận việc HHT (23/02 – 05/03/2027)',
+        title: 'Gửi xe Vision tàu hỏa trước bay 3–4 ngày ➔ Bay vào check-in KS Trần Hưng Đạo (Q5) ➔ Nhận xe Ga Sài Gòn',
+        note: 'Chạy thử tuyến đường từ Trần Hưng Đạo (Q5) lên TTDL Hoàng Hoa Thám (Tân Bình).',
+        done: false
+      },
+      {
+        id: 'tl_9',
+        cat: 'timeline',
+        stage: 'GĐ 3: Hạ cánh & Nhận việc HHT (23/02 – 05/03/2027)',
+        title: 'Chính thức nhận việc & nhận ca tại TTDL Hoàng Hoa Thám (01–05/03/2027) + chốt 4tr cuối ngày 05/03',
+        note: 'Hoàn tất đủ 22.000.000đ tiền mặt quỹ Nam tiến.',
+        done: false
+      },
+      {
+        id: 'tl_10',
+        cat: 'timeline',
+        stage: 'GĐ 4 & 5: Ở Dorm tích lũy ➔ Ra trọ riêng (T3 – T6/2027+)',
+        title: 'Chốt Dorm 2–2,5tr/tháng (trục HHT – Quận 8) ➔ Săn sale đồ lớn gửi trọ Linh ➔ Ra trọ riêng sạch sẽ (max 3,5tr)',
+        note: 'Ở đệm thêm 1 tháng gom nốt đồ nhỏ lẻ (chậu, cốc, bát đũa) rồi mới chuyển ra trọ riêng.',
+        done: false
+      },
+
+      // ---------------- 2. GIẤY TỜ ----------------
+      {
+        id: 'gt_1',
+        cat: 'giayto',
+        stage: 'Thủ tục nội bộ Viettel IDC',
+        title: 'Hỏi HR (Phan Thảo Linh / Lê Thị Vân) tên mẫu tờ trình điều chuyển, người duyệt & thời hạn nộp',
+        note: 'Hỏi kỹ quy trình để báo cáo lên anh Cường và anh Tú đúng chuẩn.',
+        done: false
+      },
+      {
+        id: 'gt_2',
+        cat: 'giayto',
+        stage: 'Thủ tục nội bộ Viettel IDC',
+        title: 'Xác nhận với HR về giữ nguyên lương/phụ cấp ca trực & ngày chốt công tại Pháp Vân',
+        note: 'Đảm bảo không bị hụt công giao thời giữa 2 site.',
+        done: false
+      },
+      {
+        id: 'gt_3',
+        cat: 'giayto',
+        stage: 'Thủ tục nội bộ Viettel IDC',
+        title: 'Tạo đề xuất trên hệ thống nội bộ xin cấp quyền mặt bằng DC HHT & tài khoản vận hành',
+        note: 'Để sếp duyệt trước ngày vào nhận ca tại Hoàng Hoa Thám.',
+        done: false
+      },
+      {
+        id: 'gt_4',
+        cat: 'giayto',
+        stage: 'Pháp lý sang tên thừa kế xe Honda Vision',
+        title: 'Gom hồ sơ gốc: Cà vẹt xe gốc, Giấy chứng tử bố & mẹ, Giấy khai sinh 3 chị em (Hoàn, Hảo, Khoa), CCCD',
+        note: 'Ông bà nội đã mất, hàng thừa kế thứ nhất gồm 3 chị em.',
+        done: false
+      },
+      {
+        id: 'gt_5',
+        cat: 'giayto',
+        stage: 'Pháp lý sang tên thừa kế xe Honda Vision',
+        title: 'Nhờ chị Hảo (đang ở Nhật Bản) làm Văn bản từ chối nhận di sản thừa kế có chứng thực ĐSQ/LSQ gửi về',
+        note: 'Phương án dự phòng: Nếu hồ sơ từ Nhật chưa kịp trước ngày đi thì cứ dùng Cà vẹt gốc gửi tàu & đi tạm ở SG.',
+        done: false
+      },
+      {
+        id: 'gt_6',
+        cat: 'giayto',
+        stage: 'Pháp lý sang tên thừa kế xe Honda Vision',
+        title: 'Cùng chị Hoàn công chứng Văn bản phân chia di sản ➔ Thu hồi biển số & đăng ký Cà vẹt tên Lê Việt Khoa',
+        note: 'Sau khi có Cà vẹt mới thì mua ngay Bảo hiểm TNDS bắt buộc cho xe máy.',
+        done: false
+      },
+      {
+        id: 'gt_7',
+        cat: 'giayto',
+        stage: 'Hồ sơ cá nhân & Cư trú',
+        title: 'Chuẩn bị bìa sơ mi chống nước (cất trong cặp): CCCD, GPLX, Cà vẹt, Bảo hiểm, Khai sinh công chứng, Bằng ĐH, CCNA/FCA',
+        note: 'Kiểm tra đăng nhập ổn định VNeID mức độ 2 và ứng dụng VssID trên Pixel 6.',
+        done: false
+      },
+      {
+        id: 'gt_8',
+        cat: 'giayto',
+        stage: 'Hồ sơ cá nhân & Cư trú',
+        title: 'Nhắc chủ Dorm (và sau này là chủ trọ) khai báo tạm trú online qua VNeID / Công an phường',
+        note: 'Thực hiện ngay khi dọn vào ở tại TP.HCM.',
+        done: false
+      },
+
+      // ---------------- 3. TÀI CHÍNH ----------------
+      {
+        id: 'tc_1',
+        cat: 'taichinh',
+        stage: 'Tích lũy quỹ 22 triệu chắc chắn',
+        title: 'Duy trì khóa cứng 10.000.000đ hiện có & trích đều 4.000.000đ vào các ngày 05/01, 05/02, 05/03/2027',
+        note: 'Tổng quỹ tiền mặt chắc chắn đạt 22.000.000đ (không phụ thuộc thưởng Tết).',
+        done: false
+      },
+      {
+        id: 'tc_2',
+        cat: 'taichinh',
+        stage: 'Kiểm soát giải ngân hạ cánh',
+        title: 'Chốt chi phí di chuyển: Vé máy bay + 20kg ký gửi (~2,5tr) & Gửi xe Vision tận Ga SG (~2,1tr)',
+        note: 'Đã gộp phí trung chuyển từ Sóng Thần về Ga Sài Gòn (Quận 3).',
+        done: false
+      },
+      {
+        id: 'tc_3',
+        cat: 'taichinh',
+        stage: 'Kiểm soát giải ngân hạ cánh',
+        title: 'Phân bổ quỹ ở & sinh hoạt tháng đầu: KS Q5 (~1,05tr) + Cọc & Dorm T1 (5tr) + Sinh hoạt phí (6tr)',
+        note: 'Giữ nguyên 5.350.000đ quỹ dự phòng khẩn cấp cho đến kỳ lương đầu tiên ở SG (05/04/2027).',
+        done: false
+      },
+      {
+        id: 'tc_4',
+        cat: 'taichinh',
+        stage: 'Quỹ Bonus Thưởng Tết',
+        title: 'Tách riêng toàn bộ tiền Thưởng Tết (nếu có) thành Quỹ săn sale đồ gia dụng & ra trọ riêng',
+        note: 'Không trộn lẫn vào quỹ 22 triệu chi phí di chuyển.',
+        done: false
+      },
+
+      // ---------------- 4. DI CHUYỂN ----------------
+      {
+        id: 'dc_1',
+        cat: 'dichuyen',
+        stage: 'Dọn dẹp phòng trọ Hà Nội',
+        title: 'Phân loại đồ trọ HN (trước 2 tuần): Pass đồ đắt cho bạn cùng trọ, tặng đồ rẻ, mang đồ quan trọng về Thường Tín',
+        note: 'Trọ HN không cần cọc, đi là đi gọn nhẹ.',
+        done: false
+      },
+      {
+        id: 'dc_2',
+        cat: 'dichuyen',
+        stage: 'Dọn dẹp phòng trọ Hà Nội',
+        title: 'Chốt ngày rời phòng với chủ trọ/bạn cùng phòng & tất toán tiền điện, nước, mạng tháng cuối',
+        note: 'Rõ ràng, sòng phẳng trước khi bay.',
+        done: false
+      },
+      {
+        id: 'dc_3',
+        cat: 'dichuyen',
+        stage: 'Gửi xe Honda Vision tàu hỏa',
+        title: 'Chuẩn bị xe trước khi ra ga (trước bay 3–4 ngày): Chạy gần cạn xăng, rửa sạch, tháo gương bỏ cốp, quay video ngoại quan',
+        note: 'Giám sát bọc bìa carton tại Ga Giáp Bát / Ga Hà Nội, chỉ định trả xe tận Ga Sài Gòn và giữ kỹ biên lai.',
+        done: false
+      },
+      {
+        id: 'dc_4',
+        cat: 'dichuyen',
+        stage: 'Đóng gói hành lý & Bay vào SG',
+        title: 'Đóng gói 1 Cặp xách tay (Dell E5470, ổ 1TB, Pixel 6 + sạc Anker, giấy tờ gốc) + 1 Vali ký gửi (<20kg)',
+        note: 'Dự phòng: Nếu sát ngày xếp đồ thấy nhiều hành lý quá thì mua thêm gói 10kg ký gửi.',
+        done: false
+      },
+      {
+        id: 'dc_5',
+        cat: 'dichuyen',
+        stage: 'Đóng gói hành lý & Bay vào SG',
+        title: 'Bay vào Tân Sơn Nhất ➔ Check-in KS quen trên đường Trần Hưng Đạo (Q5 - 150k/đêm) ➔ Ra Ga SG nhận xe Vision',
+        note: 'Lắp lại gương, đổ đầy bình xăng và chạy khảo sát tuyến đường lên TTDL Hoàng Hoa Thám.',
+        done: false
+      },
+
+      // ---------------- 5. TƯƠNG LAI ----------------
+      {
+        id: 'tlai_1',
+        cat: 'tuonglai',
+        stage: 'Chỗ ở GĐ 1: Dorm tích lũy (2 – 2,5 triệu/tháng)',
+        title: 'Lọc trước trên Facebook & đi xem thực tế Dorm tại khu vực trung gian giữa TTDL HHT (Tân Bình) và Tạ Quang Bửu (Q8)',
+        note: 'Trục Quận 10, Quận 11, Quận 5 hoặc Tân Bình giáp Q10 — tiện cả đi làm ca lẫn qua gặp Linh. Yêu cầu: tự do 24/24, bãi xe an toàn, yên tĩnh ngủ bù.',
+        done: false
+      },
+      {
+        id: 'tlai_2',
+        cat: 'tuonglai',
+        stage: 'Chỗ ở GĐ 2: Săn sale đồ & Ra trọ riêng',
+        title: 'Chiến dịch săn sale hàng tháng: Mua dần đồ đắt tiền (bếp từ ➔ nồi cơm điện ➔ tủ lạnh mini) gửi nhờ trọ Gia Linh',
+        note: 'Tích lũy từng món theo lương hàng tháng.',
+        done: false
+      },
+      {
+        id: 'tlai_3',
+        cat: 'tuonglai',
+        stage: 'Chỗ ở GĐ 2: Săn sale đồ & Ra trọ riêng',
+        title: 'Ở đệm thêm 1 tháng cuối tại Dorm để sắm nốt đồ nhỏ lẻ (chậu, cốc, bát đũa...) & báo trả Dorm lấy lại cọc',
+        note: 'Chỉ chuyển ra trọ riêng khi đã sắm đầy đủ đồ dùng.',
+        done: false
+      },
+      {
+        id: 'tlai_4',
+        cat: 'tuonglai',
+        stage: 'Chỗ ở GĐ 2: Săn sale đồ & Ra trọ riêng',
+        title: 'Thuê phòng trọ riêng sạch sẽ, mới (tối đa 3,5 triệu/tháng) & chuyển toàn bộ đồ từ chỗ Linh về',
+        note: 'Ưu tiên phòng nhỏ gọn nhưng sạch sẽ, thoáng mát; tuyệt đối tránh phòng rộng mà cũ kỹ, xập xệ.',
+        done: false
+      },
+      {
+        id: 'tlai_5',
+        cat: 'tuonglai',
+        stage: 'Sự nghiệp, Học tập & Gia Linh',
+        title: 'Làm quen nhanh mặt bằng DC Hoàng Hoa Thám, quy trình ca trực & theo học đều khóa CCNP ENCOR (10 tháng)',
+        note: 'Trích lương đóng học phí trả góp ~1.000.000đ/tháng (tổng 9 triệu).',
+        done: false
+      },
+      {
+        id: 'tlai_6',
+        cat: 'tuonglai',
+        stage: 'Sự nghiệp, Học tập & Gia Linh',
+        title: 'Duy trì ôn luyện nhẹ hàng ngày & hoàn thành chứng chỉ TOEIC 650+ trong năm 2027',
+        note: 'Chốt lịch thi khi nhịp sống tại Sài Gòn đã ổn định.',
+        done: false
+      },
+      {
+        id: 'tlai_7',
+        cat: 'tuonglai',
+        stage: 'Sự nghiệp, Học tập & Gia Linh',
+        title: 'Đầu mỗi tháng gửi trước lịch trực ca HHT cho Gia Linh để chủ động sắp xếp lịch hẹn hò, ăn uống & nghỉ ngơi',
+        note: 'Linh hoạt theo lịch trực và mong muốn của Linh.',
+        done: false
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    let appState = {
+      activeCat: 'all',
+      theme: 'light',
+      savings: JSON.parse(JSON.stringify(DEFAULT_SAVINGS)),
+      tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS))
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.tasks) && Array.isArray(parsed.savings)) {
+            appState = {
+              activeCat: parsed.activeCat || 'all',
+              theme: parsed.theme || 'light',
+              savings: parsed.savings,
+              tasks: parsed.tasks
+            };
+          }
+        }
+      } catch (e) {
+        console.error('Lỗi đọc localStorage:', e);
+      }
+      applyTheme(appState.theme);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Lỗi lưu localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. THEME & COUNTDOWN UTILITIES
+    // =========================================================================
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      if (theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'light' ? 'dark' : 'light';
+      applyTheme(appState.theme);
+      saveState();
+    }
+
+    function updateCountdown() {
+      const target = new Date('2027-03-01T00:00:00+07:00');
+      const now = new Date();
+      const diffMs = target - now;
+      const badge = document.getElementById('countdown-badge');
+      if (diffMs > 0) {
+        const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+        badge.textContent = `Còn ${days} ngày`;
+      } else {
+        badge.textContent = 'Đã đến mốc G!';
+      }
+    }
+
+    function formatVND(num) {
+      return num.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      const toastIcon = document.getElementById('toast-icon');
+      toastMsg.textContent = msg;
+      toastIcon.textContent = isError ? '!' : '✓';
+      toastIcon.className = isError ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold';
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderFinance() {
+      const listEl = document.getElementById('savings-list');
+      const totalTarget = 22000000;
+      const savedTotal = appState.savings.reduce((sum, item) => item.done ? sum + item.amount : sum, 0);
+      const pct = Math.min(100, Math.round((savedTotal / totalTarget) * 100));
+
+      document.getElementById('saved-amount').textContent = formatVND(savedTotal);
+      document.getElementById('finance-bar').style.width = `${pct}%`;
+
+      listEl.innerHTML = appState.savings.map(item => `
+        <label class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${item.done ? 'bg-route-blue/5 dark:bg-route-blueDark/10 border-route-blue/25 dark:border-route-blueDark/30' : 'bg-paper-bg dark:bg-night-bg border-paper-border dark:border-night-border'} cursor-pointer transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <input type="checkbox" class="task-checkbox" ${item.done ? 'checked' : ''} onchange="toggleSaving('${item.id}')" />
+            <div class="min-w-0">
+              <div class="text-xs font-medium truncate ${item.done ? 'line-through text-ink-secondary dark:text-night-sub' : 'text-ink-primary dark:text-night-text'}">${item.label}</div>
+              <div class="font-mono-num text-[10px] text-ink-secondary dark:text-night-sub">${item.date}</div>
+            </div>
+          </div>
+          <span class="font-mono-num text-xs font-bold shrink-0 ${item.done ? 'text-route-done dark:text-route-doneDark' : 'text-ink-primary dark:text-night-text'}">
+            +${(item.amount / 1000000).toFixed(0)}tr
+          </span>
+        </label>
+      `).join('');
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = appState.activeCat === cat.id;
+        const catTasks = cat.id === 'all' ? appState.tasks : appState.tasks.filter(t => t.cat === cat.id);
+        const doneCount = catTasks.filter(t => t.done).length;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            isActive
+              ? 'bg-route-blue dark:bg-route-blueDark text-white dark:text-night-bg shadow-2xs'
+              : 'bg-paper-subtle dark:bg-night-subtle text-ink-secondary dark:text-night-sub hover:text-ink-primary dark:hover:text-night-text'
+          }">
+            <span>${cat.label}</span>
+            <span class="font-mono-num text-[10px] px-1.5 py-0.2 rounded ${
+              isActive
+                ? 'bg-white/20 dark:bg-black/20 text-white dark:text-night-bg'
+                : 'bg-paper-card dark:bg-night-card text-ink-secondary dark:text-night-sub'
+            }">${doneCount}/${catTasks.length}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateOverallProgress() {
+      const total = appState.tasks.length;
+      const done = appState.tasks.filter(t => t.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('overall-progress-text').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderTasks() {
+      renderCategoryTabs();
+      updateOverallProgress();
+
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('status-filter').value;
+      const container = document.getElementById('checklist-container');
+
+      const visibleCats = appState.activeCat === 'all'
+        ? CATEGORIES.filter(c => c.id !== 'all')
+        : CATEGORIES.filter(c => c.id === appState.activeCat);
+
+      let html = '';
+      let totalMatched = 0;
+
+      visibleCats.forEach(cat => {
+        const filteredTasks = appState.tasks.filter(t => {
+          if (t.cat !== cat.id) return false;
+          if (statusFilter === 'done' && !t.done) return false;
+          if (statusFilter === 'pending' && t.done) return false;
+          if (query) {
+            const hay = `${t.title} ${t.note || ''} ${t.stage || ''}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (filteredTasks.length === 0) return;
+        totalMatched += filteredTasks.length;
+
+        const allCatTasks = appState.tasks.filter(t => t.cat === cat.id);
+        const catDone = allCatTasks.filter(t => t.done).length;
+        const catPct = Math.round((catDone / allCatTasks.length) * 100);
+
+        // Group tasks by stage inside each category
+        const stages = [];
+        const stageMap = {};
+        filteredTasks.forEach(task => {
+          const st = task.stage || 'Đầu việc chung';
+          if (!stageMap[st]) {
+            stageMap[st] = [];
+            stages.push(st);
+          }
+          stageMap[st].push(task);
+        });
+
+        html += `
+          <div class="bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border rounded-2xl overflow-hidden shadow-xs">
+            <!-- Section Header -->
+            <div class="px-5 py-3.5 bg-paper-subtle/70 dark:bg-night-subtle/70 border-b border-paper-border dark:border-night-border flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <h2 class="font-bold text-sm sm:text-base text-ink-primary dark:text-night-text">${cat.label}</h2>
+                <span class="font-mono-num text-xs text-ink-secondary dark:text-night-sub">(${catDone}/${allCatTasks.length})</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="w-20 sm:w-28 h-1.5 bg-paper-card dark:bg-night-bg rounded-full overflow-hidden border border-paper-border/60 dark:border-night-border">
+                  <div class="h-full bg-route-done dark:bg-route-doneDark transition-all duration-300" style="width: ${catPct}%"></div>
+                </div>
+                <span class="font-mono-num text-xs font-bold text-route-done dark:text-route-doneDark w-9 text-right">${catPct}%</span>
+              </div>
+            </div>
+
+            <!-- Stages & Task Rows -->
+            <div class="divide-y divide-paper-border/60 dark:divide-night-border/60">
+              ${stages.map(st => `
+                <div class="p-4 sm:px-5 space-y-2.5">
+                  <div class="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-route-blue dark:text-route-blueDark">
+                    ${st}
+                  </div>
+                  <div class="space-y-2">
+                    ${stageMap[st].map(task => `
+                      <div class="group flex items-start justify-between gap-3 p-2.5 rounded-xl border ${
+                        task.done
+                          ? 'bg-paper-bg/60 dark:bg-night-bg/40 border-transparent'
+                          : 'bg-paper-bg dark:bg-night-bg border-paper-border/80 dark:border-night-border hover:border-route-blue/40 dark:hover:border-route-blueDark/40'
+                      } transition-all">
+                        <label class="flex items-start gap-3 flex-1 cursor-pointer select-none">
+                          <input type="checkbox" class="task-checkbox mt-0.5" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" />
+                          <div class="space-y-1 flex-1">
+                            <div class="text-xs sm:text-sm font-medium leading-snug ${
+                              task.done
+                                ? 'line-through text-ink-secondary dark:text-night-sub'
+                                : 'text-ink-primary dark:text-night-text'
+                            }">
+                              ${escapeHTML(task.title)}
+                            </div>
+                            ${task.note ? `
+                              <div class="text-[11px] sm:text-xs text-ink-secondary dark:text-night-sub leading-relaxed">
+                                ${escapeHTML(task.note)}
+                              </div>
+                            ` : ''}
+                          </div>
+                        </label>
+                        ${task.custom ? `
+                          <button onclick="deleteTask('${task.id}')" class="opacity-60 hover:opacity-100 text-xs text-red-500 px-1.5 py-0.5 rounded cursor-pointer" title="Xóa đầu việc tự thêm">
+                            ✕
+                          </button>
+                        ` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (totalMatched === 0) {
+        html = `
+          <div class="bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border rounded-2xl p-10 text-center space-y-2">
+            <div class="text-sm font-semibold text-ink-primary dark:text-night-text">Không tìm thấy đầu việc nào khớp bộ lọc</div>
+            <div class="text-xs text-ink-secondary dark:text-night-sub">Thử xóa từ khóa tìm kiếm hoặc chọn "Tất cả trạng thái".</div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. USER INTERACTIONS (TOGGLE, ADD, COPY FOR LINH, EXPORT/IMPORT)
+    // =========================================================================
+    function toggleSaving(id) {
+      const item = appState.savings.find(s => s.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderFinance();
+        showToast(item.done ? `Đã cộng ${formatVND(item.amount)} vào quỹ!` : 'Đã bỏ tick khoản tiết kiệm');
+      }
+    }
+
+    function toggleTask(id) {
+      const task = appState.tasks.find(t => t.id === id);
+      if (task) {
+        task.done = !task.done;
+        saveState();
+        renderTasks();
+        if (task.done) showToast('Đã hoàn thành đầu việc!');
+      }
+    }
+
+    function selectCategory(catId) {
+      appState.activeCat = catId;
+      saveState();
+      renderTasks();
+    }
+
+    function toggleAddModal() {
+      const panel = document.getElementById('add-task-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('new-task-title').focus();
+      }
+    }
+
+    function addNewTask() {
+      const cat = document.getElementById('new-task-cat').value;
+      const stage = document.getElementById('new-task-stage').value.trim() || 'Đầu việc bổ sung';
+      const note = document.getElementById('new-task-note').value.trim();
+      const title = document.getElementById('new-task-title').value.trim();
+
+      if (!title) {
+        showToast('Nhập nội dung đầu việc trước khi lưu nhé!', true);
+        return;
+      }
+
+      appState.tasks.push({
+        id: 'custom_' + Date.now(),
+        cat,
+        stage,
+        title,
+        note,
+        done: false,
+        custom: true
+      });
+
+      document.getElementById('new-task-title').value = '';
+      document.getElementById('new-task-note').value = '';
+      document.getElementById('add-task-panel').classList.add('hidden');
+
+      saveState();
+      renderTasks();
+      showToast('Đã thêm đầu việc mới vào kế hoạch');
+    }
+
+    function deleteTask(id) {
+      appState.tasks = appState.tasks.filter(t => t.id !== id);
+      saveState();
+      renderTasks();
+      showToast('Đã xóa đầu việc');
+    }
+
+    // One-click progress report for Gia Linh
+    function copyLinhSummary() {
+      const total = appState.tasks.length;
+      const done = appState.tasks.filter(t => t.done).length;
+      const pct = Math.round((done / total) * 100);
+      const savedTotal = appState.savings.reduce((sum, item) => item.done ? sum + item.amount : sum, 0);
+
+      const nextPending = appState.tasks.filter(t => !t.done).slice(0, 3).map(t => `• ${t.title}`).join('\n');
+
+      const summary = [
+        `📋 CẬP NHẬT KẾ HOẠCH NAM TIẾN (HAN ➔ SGN)`,
+        `• Mục tiêu nhận việc TTDL Hoàng Hoa Thám: 01–05/03/2027 (Anh Tú đã giữ chỗ)`,
+        `• Tiến độ chuẩn bị: ${done}/${total} đầu việc (${pct}%)`,
+        `• Quỹ tiền mặt chắc chắn đã gom: ${formatVND(savedTotal)} / 22.000.000đ`,
+        `• Chỗ ở dự kiến: Ở Dorm trục trung gian HHT – Quận 8 (2–2,5tr/tháng), săn sale đồ lớn gửi nhờ trọ Linh rồi ra trọ riêng sạch sẽ.`,
+        `• Các việc tiếp theo đang triển khai:\n${nextPending || '• Đã hoàn tất toàn bộ danh sách!'}`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã copy báo cáo tiến độ để gửi cho Gia Linh!');
+      } catch (err) {
+        showToast('Không thể copy tự động, hãy thử lại!', true);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Export / Import JSON for syncing between Dell Latitude & Pixel 6
+    function exportData() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `nam-tien-khoa-${today}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file sao lưu JSON');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.tasks) && Array.isArray(parsed.savings)) {
+            appState = {
+              activeCat: parsed.activeCat || 'all',
+              theme: parsed.theme || appState.theme,
+              savings: parsed.savings,
+              tasks: parsed.tasks
+            };
+            saveState();
+            applyTheme(appState.theme);
+            renderFinance();
+            renderTasks();
+            showToast('Đã khôi phục dữ liệu từ file JSON!');
+          } else {
+            showToast('File JSON không đúng định dạng kế hoạch!', true);
+          }
+        } catch (err) {
+          showToast('Lỗi đọc file JSON!', true);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmReset() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeReset() {
+      appState = {
+        activeCat: 'all',
+        theme: appState.theme,
+        savings: JSON.parse(JSON.stringify(DEFAULT_SAVINGS)),
+        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS))
+      };
+      saveState();
+      renderFinance();
+      renderTasks();
+      closeResetModal();
+      showToast('Đã khôi phục về kế hoạch gốc mặc định');
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateCountdown();
+      renderFinance();
+      renderTasks();
+    });
+  </script>
+</body>
+</html>
